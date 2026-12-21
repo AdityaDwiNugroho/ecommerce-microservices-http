@@ -1,6 +1,6 @@
 # Perbandingan Mekanisme Komunikasi Antar Microservices: HTTP/REST vs gRPC vs Apache Kafka
 
-Dokumen ini merupakan bagian dari fitur tambahan (**nilai plus**) tugas **MP-BED-09** untuk mendokumentasikan alasan pemilihan komunikasi HTTP/REST serta perbandingan trade-off dengan gRPC dan Message Queue (Apache Kafka).
+Dokumen ini merangkum alasan pemilihan komunikasi HTTP/REST pada sistem e-commerce ini serta perbandingan trade-off dengan gRPC dan Message Queue (Apache Kafka).
 
 ## 1. Tabel Perbandingan Utama
 

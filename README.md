@@ -1,6 +1,6 @@
 # E-Commerce Microservices Communication via HTTP (NestJS)
 
-Implementasi tugas **Modul Praktikum Backend Development (DT199) Pertemuan ke-9**: Komunikasi Antar Microservices via HTTP menggunakan NestJS `HttpModule` (`@nestjs/axios`).
+Implementasi komunikasi antar microservices via HTTP untuk sistem e-commerce sederhana menggunakan NestJS `HttpModule` (`@nestjs/axios`).
 
 ## Daftar Layanan
 
@@ -10,7 +10,7 @@ Implementasi tugas **Modul Praktikum Backend Development (DT199) Pertemuan ke-9*
 | **Product Service** (`product-service`) | `3002` | CRUD produk, validasi `createdBy` ke User Service (`POST /products`), pengayaan detail `creator` (`GET /products`, `GET /products/:id`), pengurangan stok (`PATCH /products/:id/stock`), retry 3x, cache fallback, `GET /health` |
 | **Order Service** (`order-service`) | `3003` | Pembuatan dan daftar order, validasi produk & stok ke Product Service, pengurangan stok via HTTP `PATCH /products/:id/stock`, retry 3x, `GET /health` |
 
-## Fitur Utama & Nilai Plus
+## Fitur Utama
 
 1. **Product Service → User Service**
    - Validasi user sebelum membuat produk (`POST /products`).
@@ -20,7 +20,7 @@ Implementasi tugas **Modul Praktikum Backend Development (DT199) Pertemuan ke-9*
    - Validasi keberadaan produk (`404 Not Found` jika tidak ada) dan kecukupan stok (`400 Bad Request` jika kurang).
    - Pengurangan stok produk via `PATCH /products/:id/stock`.
    - Error handling lengkap untuk `404`, `400`, `502`, `503`, `504`.
-3. **Resilience & Observability (Nilai Plus)**
+3. **Resilience & Observability**
    - **Retry mechanism (3 percobaan)** dengan linear backoff (`300ms`, `600ms`) khusus untuk kegagalan transien (tidak me-retry error `4xx`).
    - **In-memory cache fallback** (TTL 5 menit) pada pembacaan detail user (`GET /products`, `GET /products/:id`) ketika User Service tidak tersedia.
    - **Health check terpadu** (`GET /health`) di ketiga service yang ikut memeriksa koneksi ke upstream dependency.
